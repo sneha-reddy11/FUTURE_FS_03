@@ -1,97 +1,79 @@
-import React, { useEffect, useState } from 'react'
-import { getData } from '../context/DataContext'
-import FilterSection from '../components/FilterSection'
-import Loading from "../assets/Loading4.webm"
-import ProductCard from '../components/ProductCard'
-import Pagination from '../components/Pagination'
-import Lottie from 'lottie-react'
-import notfound from "../assets/notfound.json"
-import MobileFilter from '../components/MobileFilter'
+import React from "react";
 
 const Products = () => {
-  const { data, fetchAllProducts } = getData()
-  const [search, setSearch] = useState("")
-  const [category, setCategory] = useState("All")
-  const [brand, setBrand] = useState("All")
-  const [priceRange, setPriceRange] = useState([0, 5000])
-  const [page, setPage] = useState(1)
-  const [openFilter, setOpenFilter] = useState(false)
-
-  useEffect(() => {
-    fetchAllProducts()
-    window.scrollTo(0,0)
-  }, [])
-
-  const handleCategoryChange = (e) => {
-    setCategory(e.target.value)
-    setPage(1)
-    setOpenFilter(false)
-
-  }
-  const handleBrandChange = (e) => {
-    setBrand(e.target.value)
-    setPage(1)
-    setOpenFilter(false)
-  }
-
-  const pageHandler = (selectedPage) => {
-    setPage(selectedPage)
-    window.scrollTo(0,0)
-  }
-
-  const filteredData = data?.filter((item) =>
-    item.title.toLowerCase().includes(search.toLowerCase()) &&
-    (category === "All" || item.category === category) &&
-    (brand === "All" || item.brand === brand) &&
-    item.price >= priceRange[0] && item.price <= priceRange[1]
-
-  )
-  const dynamicPage = Math.ceil(filteredData?.length / 8)
-
+  const products = [
+    {
+      id: 2,
+      name: "Zaptro UltraPods Pro",
+      price: "$99",
+      image: "https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+      id: 3,
+      name: "Zaptro Fusion Laptop",
+      price: "$899",
+      image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+      id: 9,
+      name: "Zaptro Drone X5",
+      price: "$499",
+      image: "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+      id: 12,
+      name: "Zaptro 4K Action Camera",
+      price: "$249",
+      image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80",
+    },
+    // ✅ New products with working images
+    
+    {
+      id: 14,
+      name: "Zaptro Gaming Mouse",
+      price: "$59",
+      image: "https://images.unsplash.com/photo-1593642634315-48f5414c3ad9?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+      id: 15,
+      name: "Zaptro Mechanical Keyboard",
+      price: "$120",
+      image: "https://images.unsplash.com/photo-1593642532400-2682810df593?auto=format&fit=crop&w=600&q=80",
+    },
+    
+  ];
 
   return (
-    <div>
-      <div className='max-w-6xl mx-auto px-4 mb-10'>
-        <MobileFilter openFilter={openFilter} setOpenFilter={setOpenFilter} search={search} setSearch={setSearch} brand={brand} setBrand={setBrand} priceRange={priceRange} setPriceRange={setPriceRange} category={category} setCategory={setCategory} handleCategoryChange={handleCategoryChange} handleBrandChange={handleBrandChange}/>
-        {
-          data?.length > 0 ? (
-            <>
-              <div className='flex gap-8'>
-                <FilterSection search={search} setSearch={setSearch} brand={brand} setBrand={setBrand} priceRange={priceRange} setPriceRange={setPriceRange} category={category} setCategory={setCategory} handleCategoryChange={handleCategoryChange} handleBrandChange={handleBrandChange} />
-                {
-                  filteredData?.length > 0 ? (
-                    <div className='flex flex-col justify-center items-center'>
-                      <div className='grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-7 mt-10'>
-                        {
-                          filteredData?.slice(page * 8 - 8, page * 8).map((product, index) => {
-                            return <ProductCard key={index} product={product} />
-                          })
-                        }
-                      </div>
-                      <Pagination pageHandler={pageHandler} page={page} dynamicPage={dynamicPage} />
-                    </div>
-                  ) : (
-                    <div className='flex justify-center items-center md:h-[600px] md:w-[900px] mt-10'>
-                           <Lottie animationData={notfound} classID='w-[500px]'/>
-                    </div>
-                  )
-                }
+    <div className="min-h-screen bg-gray-50 p-8">
+      <h1 className="text-4xl font-bold mb-6 text-center text-violet-700">
+        Our Latest Products
+      </h1>
 
-              </div>
-
-
-            </>
-          ) : (
-            <div className='flex items-center justify-center h-[400px]'>
-              <video muted autoPlay loop>
-                <source src={Loading} type='video/webm' />
-              </video>
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        {products.map((item) => (
+          <div
+            key={item.id}
+            className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl hover:scale-105 transition-transform"
+          >
+            <img
+              src={item.image}
+              alt={item.name}
+              className="h-56 w-full object-cover"
+            />
+            <div className="p-4">
+              <h2 className="text-xl font-semibold text-gray-800">
+                {item.name}
+              </h2>
+              <p className="text-gray-500">{item.price}</p>
+              <button className="mt-3 w-full px-4 py-2 bg-violet-600 text-white rounded-lg hover:bg-violet-700 transition-colors">
+                Buy Now
+              </button>
             </div>
-          )
-        }
+          </div>
+        ))}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Products
+export default Products;
